@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { publicAsset } from "@/lib/public-asset"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import { getAllProjects } from "@/lib/mdx"
@@ -44,14 +45,14 @@ export default async function Home() {
                   <span>{exam.title}</span>
                   <Icon name="external" />
                 </div>
-                <Image src={exam.image} alt="" width={3024} height={1670} sizes="(max-width: 47rem) 80vw, 460px" preload />
+                <Image src={publicAsset(exam.image)} alt="" width={3024} height={1670} sizes="(max-width: 47rem) 80vw, 460px" preload />
               </div>
             )}
             {photo?.image && (
               <div className="portfolio-window portfolio-window-photo">
                 <div className="portfolio-photo-label"><Icon name="photo" /> ClipImg AI</div>
                 <div className="portfolio-portrait">
-                  <Image src={photo.image} alt="" fill sizes="150px" loading="eager" />
+                  <Image src={publicAsset(photo.image)} alt="" fill sizes="150px" loading="eager" />
                 </div>
                 <div className="portfolio-swatches"><i /><i /><i /></div>
               </div>

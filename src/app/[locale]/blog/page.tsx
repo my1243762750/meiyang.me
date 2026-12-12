@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { publicAsset } from "@/lib/public-asset"
 import { getTranslations, getLocale } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import PageHeading from "@/components/PageHeading"
@@ -29,7 +30,7 @@ export default async function BlogPage() {
           <article className="blog-feature">
             <Link href={`/blog/${featured.slug}`} className="blog-feature-link">
               <div className="blog-feature-visual">
-                <Image src="/projects/react-chat/chat.png" alt="" width={3024} height={1670} sizes="(max-width: 47rem) 90vw, 47vw" />
+                <Image src={publicAsset("/projects/react-chat/chat.png")} alt="" width={3024} height={1670} sizes="(max-width: 47rem) 90vw, 47vw" />
                 <span className="site-icon-tile"><SiteIcon name="chat" /></span>
               </div>
               <div className="blog-feature-copy">

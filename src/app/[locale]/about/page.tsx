@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { publicAsset } from "@/lib/public-asset"
 import { getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import SiteIcon, { type SiteIconName } from "@/components/SiteIcon"
@@ -38,10 +39,10 @@ export default async function AboutPage() {
           </div>
           <Link className="about-design" href="/projects/mei-ui-system">
             <div className="about-design-visual">
-              <Image src="/projects/design-system/preview.svg" alt="" width={1200} height={680} sizes="(max-width: 47rem) 90vw, 48vw" />
+              <Image src={publicAsset("/projects/design-system/preview.svg")} alt="" width={1200} height={680} sizes="(max-width: 47rem) 90vw, 48vw" />
             </div>
             <div className="about-design-label">
-              <Image src="/projects/design-system/mark.svg" alt="" width={40} height={40} />
+              <Image src={publicAsset("/projects/design-system/mark.svg")} alt="" width={40} height={40} />
               <span>{t("p2Link")}</span>
               <SiteIcon name="arrow" />
             </div>
