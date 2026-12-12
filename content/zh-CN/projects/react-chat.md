@@ -6,7 +6,7 @@ date: "2026-06-08"
 featured: true
 slug: "react-chat"
 image: "/projects/react-chat/chat.png"
-demo: "http://meiyang886.top"
+demo: "https://meiyang886.top/chat/"
 source: "https://github.com/my1243762750/mei-react-chat"
 ---
 
@@ -14,7 +14,7 @@ source: "https://github.com/my1243762750/mei-react-chat"
 
 一个功能完整的实时聊天应用，前端使用 React + TypeScript + Vite，后端使用 Node.js + Express + WebSocket，支持文件分片上传、断点续传、秒传和 OCR 图片文字识别。
 
-**在线体验**：http://meiyang886.top
+**在线体验**：https://meiyang886.top/chat/
 
 ## 技术栈
 

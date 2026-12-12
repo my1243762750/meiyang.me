@@ -6,7 +6,7 @@ date: "2026-06-08"
 featured: true
 slug: "react-chat"
 image: "/projects/react-chat/chat.png"
-demo: "http://meiyang886.top"
+demo: "https://meiyang886.top/chat/"
 source: "https://github.com/my1243762750/mei-react-chat"
 ---
 
@@ -14,7 +14,7 @@ source: "https://github.com/my1243762750/mei-react-chat"
 
 A fully-featured real-time chat application. The frontend uses React + TypeScript + Vite, the backend uses Node.js + Express + WebSocket. Supports chunked file upload, resumeable uploads, instant upload (by hash), and OCR image text recognition.
 
-**Live Demo**: http://meiyang886.top
+**Live Demo**: https://meiyang886.top/chat/
 
 ## Tech Stack
 
