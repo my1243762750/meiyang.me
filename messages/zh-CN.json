@@ -3,19 +3,22 @@
     "home": "首页",
     "projects": "项目",
     "blog": "博客",
-    "about": "关于"
+    "about": "关于",
+    "navigation": "主导航",
+    "language": "语言",
+    "skip": "跳到正文"
   },
   "Footer": {
-    "copyright": "© {year} Meiyang. 使用 Next.js 和 mei-ui-system 构建。"
+    "copyright": "© {year} Meiyang. 使用 Next.js 构建。"
   },
   "Home": {
     "badge": "前端开发工程师",
-    "greeting": "你好，我是 Meiyang",
-    "description": "一名热衷于构建优秀 Web 体验的前端开发者。这是我的知识库——包含我构建的项目、学到的东西，以及正在探索的想法。",
+    "greeting": "你好，我是",
+    "description": "我用前端技术做能直接上手的产品，从 AI 图像工具到实时聊天。这里收录我的项目与开发笔记。",
     "viewProjects": "查看项目",
     "readBlog": "阅读博客",
     "featuredProjects": "精选项目",
-    "viewAll": "查看全部 →"
+    "viewAll": "全部项目"
   },
   "About": {
     "title": "关于我",
@@ -23,7 +26,6 @@
     "p2Start": "我相信优秀的工程始于坚实的基础。因此我开发了",
     "p2Link": "mei-ui-system",
     "p2End": "——一个跨平台设计协议，确保我所有项目的视觉一致性和工程严谨性。",
-    "p3Start": "你可以在 GitHub 上找到核心规范和 token：",
     "skillsTitle": "技能",
     "skills": {
       "jsTs": "JavaScript / TypeScript",
@@ -35,25 +37,35 @@
       "webExtensions": "浏览器扩展",
       "gitCicd": "Git / CI/CD",
       "restWebsocket": "REST / WebSocket"
-    }
+    },
+    "viewProjects": "查看项目",
+    "viewSource": "设计系统源码"
   },
   "Blog": {
     "title": "博客",
-    "subtitle": "关于前端开发、UI 设计以及我正在学习的其他东西的思考。"
+    "subtitle": "记录前端工程、浏览器原理，以及把项目从代码带到线上的过程。",
+    "featured": "项目开发笔记",
+    "posts": "更多文章"
   },
   "Projects": {
     "title": "项目",
-    "subtitle": "我参与的项目合集，涵盖 Web 应用到浏览器扩展。"
+    "subtitle": "从 AI 图像工具到实时聊天，浏览项目截图、开发细节和可用的在线体验。",
+    "featured": "精选项目",
+    "more": "更多项目"
   },
   "NotFound": {
     "title": "404",
-    "message": "哎呀！你要找的页面不存在。",
+    "message": "这个页面可能已经移动，或链接有误。",
     "goHome": "返回首页"
   },
   "BlogPost": {
-    "back": "← 返回博客"
+    "back": "返回博客",
+    "readingTime": "{minutes} 分钟阅读"
   },
   "ProjectDetail": {
-    "back": "← 返回项目"
+    "back": "返回项目",
+    "techStack": "技术栈",
+    "demo": "在线体验",
+    "source": "查看源码"
   }
 }

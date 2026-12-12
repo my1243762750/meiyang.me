@@ -1,43 +1,48 @@
+import { getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
+import type { ProjectMeta } from "@/lib/types"
+import ProjectVisual from "./ProjectVisual"
+import SiteIcon from "./SiteIcon"
 
-interface CardProps {
-  href: string
-  title: string
-  description: string
-  tags?: string[]
-  date?: string
-}
+export default async function Card({ slug, project, showDate = false }: {
+  slug: string
+  project: ProjectMeta
+  showDate?: boolean
+}) {
+  const t = await getTranslations("ProjectDetail")
 
-export default function Card({ href, title, description, tags, date }: CardProps) {
   return (
-    <Link href={href} className="group block">
-      <article className="rounded-lg border border-border-default bg-bg-elevated p-6 shadow-sm transition-all duration-250 hover:border-primary-500/40 hover:shadow-md">
-        <div className="mb-2 flex items-start justify-between gap-4">
-          <h3 className="text-lg font-semibold text-text-primary transition-colors duration-150 group-hover:text-primary-500">
-            {title}
-          </h3>
-          {date && (
-            <span className="shrink-0 whitespace-nowrap text-sm text-text-tertiary">
-              {date}
-            </span>
+    <article className="portfolio-project">
+      <Link href={`/projects/${slug}`} className="portfolio-project-link">
+        <ProjectVisual slug={slug} image={project.image} />
+        <div className="portfolio-project-heading">
+          <h3>{project.title}</h3>
+          <span className="portfolio-project-arrow"><SiteIcon name="arrow" /></span>
+        </div>
+      </Link>
+      <p className="portfolio-project-description">{project.description}</p>
+      <div className="project-card-meta">
+        {!!project.tags?.length && (
+          <ul className="portfolio-tags" aria-label={t("techStack")}>
+            {(showDate ? project.tags : project.tags.slice(0, 3)).map((tag) => <li key={tag}>{tag}</li>)}
+          </ul>
+        )}
+        {showDate && <time dateTime={project.date}><SiteIcon name="calendar" />{project.date}</time>}
+      </div>
+      {(project.demo || project.source) && (
+        <div className="portfolio-project-actions">
+          {project.demo && (
+            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="portfolio-link">
+              <SiteIcon name="external" />{t("demo")}
+            </a>
+          )}
+          {project.source && (
+            <a href={project.source} target="_blank" rel="noopener noreferrer" className="portfolio-link">
+              <SiteIcon name="code" />{t("source")}
+            </a>
           )}
         </div>
-        <p className="mb-4 text-sm leading-relaxed text-text-secondary">
-          {description}
-        </p>
-        {tags && tags.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-sm bg-bg-surface px-2.5 py-0.5 text-xs font-medium text-text-tertiary"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-      </article>
-    </Link>
+      )}
+    </article>
   )
 }

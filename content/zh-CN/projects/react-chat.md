@@ -1,17 +1,20 @@
 ---
 title: "React Chat - 实时聊天应用"
-description: "一个前后端一体的实时聊天应用，支持文本消息、文件传输、断点续传、图片文字识别（OCR），已部署上线可访问。"
+description: "轻量级实时聊天室，支持公共频道、私聊、文件分片上传、断点续传和图片 OCR，适合多设备临时传输文本与文件。"
 tags: [React, TypeScript, WebSocket, Node.js, Docker, K8s]
 date: "2026-06-08"
 featured: true
 slug: "react-chat"
+image: "/projects/react-chat/chat.png"
+demo: "http://meiyang886.top"
+source: "https://github.com/my1243762750/mei-react-chat"
 ---
 
 ## 简介
 
 一个功能完整的实时聊天应用，前端使用 React + TypeScript + Vite，后端使用 Node.js + Express + WebSocket，支持文件分片上传、断点续传、秒传和 OCR 图片文字识别。
 
-**在线体验**：http://123.57.239.197:8100/chat
+**在线体验**：http://meiyang886.top
 
 ## 技术栈
 

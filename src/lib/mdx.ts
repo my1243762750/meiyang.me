@@ -40,7 +40,9 @@ export const getProject = (slug: string, locale = "en") =>
   readFile<import("./types").ProjectMeta>("projects", slug, locale)
 
 export const getAllProjects = (locale = "en") =>
-  getAll<import("./types").ProjectMeta>("projects", locale)
+  getAll<import("./types").ProjectMeta>("projects", locale).sort((a, b) =>
+    b.meta.date.localeCompare(a.meta.date),
+  )
 
 export const getBlogPost = (slug: string, locale = "en") =>
   readFile<import("./types").BlogMeta>("blog", slug, locale)

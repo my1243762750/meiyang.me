@@ -3,19 +3,22 @@
     "home": "Home",
     "projects": "Projects",
     "blog": "Blog",
-    "about": "About"
+    "about": "About",
+    "navigation": "Main navigation",
+    "language": "Language",
+    "skip": "Skip to content"
   },
   "Footer": {
-    "copyright": "© {year} Meiyang. Built with Next.js and mei-ui-system."
+    "copyright": "© {year} Meiyang. Built with Next.js."
   },
   "Home": {
     "badge": "Frontend Developer",
-    "greeting": "Hi, I'm Meiyang",
-    "description": "A frontend developer passionate about building great web experiences. This is my knowledge base — projects I've built, things I've learned, and ideas I'm exploring.",
+    "greeting": "Hi, I’m",
+    "description": "I build web apps you can try, from AI photo tools to real-time chat. Here are my projects and notes from building them.",
     "viewProjects": "View Projects",
     "readBlog": "Read Blog",
     "featuredProjects": "Featured Projects",
-    "viewAll": "View all →"
+    "viewAll": "All projects"
   },
   "About": {
     "title": "About Me",
@@ -23,7 +26,6 @@
     "p2Start": "I believe that great engineering starts with strong foundations. That's why I developed",
     "p2Link": "mei-ui-system",
     "p2End": "— a cross-platform design protocol that ensures visual consistency and engineering rigor across all my projects.",
-    "p3Start": "You can find the core specification and tokens on GitHub:",
     "skillsTitle": "Skills",
     "skills": {
       "jsTs": "JavaScript / TypeScript",
@@ -35,25 +37,35 @@
       "webExtensions": "Web Extensions",
       "gitCicd": "Git / CI/CD",
       "restWebsocket": "REST / WebSocket"
-    }
+    },
+    "viewProjects": "Explore projects",
+    "viewSource": "Design system source"
   },
   "Blog": {
     "title": "Blog",
-    "subtitle": "Thoughts on frontend development, UI design, and other things I'm learning."
+    "subtitle": "Notes on frontend engineering, how browsers work, and what it takes to ship a project.",
+    "featured": "Project devlog",
+    "posts": "More articles"
   },
   "Projects": {
     "title": "Projects",
-    "subtitle": "A collection of projects I've worked on, ranging from web apps to browser extensions."
+    "subtitle": "Explore the apps I’ve built, from AI photo tools to real-time chat. See how they work and try the available demos.",
+    "featured": "Featured projects",
+    "more": "More projects"
   },
   "NotFound": {
     "title": "404",
-    "message": "Oops! The page you're looking for doesn't exist.",
+    "message": "This page may have moved, or the link may be incorrect.",
     "goHome": "Go back home"
   },
   "BlogPost": {
-    "back": "← Back to blog"
+    "back": "Back to blog",
+    "readingTime": "{minutes} min read"
   },
   "ProjectDetail": {
-    "back": "← Back to projects"
+    "back": "Back to projects",
+    "techStack": "Tech stack",
+    "demo": "Live demo",
+    "source": "Source code"
   }
 }

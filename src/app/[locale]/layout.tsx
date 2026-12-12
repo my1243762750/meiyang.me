@@ -1,5 +1,5 @@
 import { NextIntlClientProvider } from "next-intl"
-import { getMessages, getLocale } from "next-intl/server"
+import { getMessages, getLocale, getTranslations } from "next-intl/server"
 import type { Metadata } from "next"
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
@@ -16,13 +16,15 @@ export default async function LocaleLayout({
 }>) {
   const locale = await getLocale()
   const messages = await getMessages()
+  const t = await getTranslations("Header")
 
   return (
     <html lang={locale} className="h-full">
-      <body className="flex min-h-full flex-col bg-bg-page font-sans antialiased">
+      <body className="site-body">
         <NextIntlClientProvider messages={messages}>
+          <a href="#main-content" className="site-skip">{t("skip")}</a>
           <Header />
-          <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-12">
+          <main id="main-content" className="site-main" tabIndex={-1}>
             {children}
           </main>
           <Footer />

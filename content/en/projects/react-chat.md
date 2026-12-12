@@ -1,17 +1,20 @@
 ---
 title: "React Chat - Real-Time Chat Application"
-description: "A full-stack real-time chat application supporting text messages, file transfer, resumeable uploads, and OCR. Deployed and accessible online."
+description: "A lightweight real-time chat app for temporary messages and file transfer across devices, with private chats, chunked uploads, resumable transfers, and OCR."
 tags: [React, TypeScript, WebSocket, Node.js, Docker, K8s]
 date: "2026-06-08"
 featured: true
 slug: "react-chat"
+image: "/projects/react-chat/chat.png"
+demo: "http://meiyang886.top"
+source: "https://github.com/my1243762750/mei-react-chat"
 ---
 
 ## Overview
 
 A fully-featured real-time chat application. The frontend uses React + TypeScript + Vite, the backend uses Node.js + Express + WebSocket. Supports chunked file upload, resumeable uploads, instant upload (by hash), and OCR image text recognition.
 
-**Live Demo**: http://123.57.239.197:8100/chat
+**Live Demo**: http://meiyang886.top
 
 ## Tech Stack
 

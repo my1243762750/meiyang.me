@@ -3,8 +3,9 @@ title: "Universal Video Downloader - Edge 浏览器插件"
 description: "已上架 Edge 插件市场的短视频下载工具，支持抖音、快手等平台一键下载视频。使用 Manifest V3，通过 WebRequest 拦截视频资源，实时进度显示。"
 tags: [JavaScript, Browser Extension, Edge, Chrome, Manifest V3]
 date: "2026-06-08"
-featured: true
+featured: false
 slug: "browser-extensions"
+demo: "https://microsoftedge.microsoft.com/addons/detail/video-downloader-for-douy/fmdifihaibaocjjhejinfkiihfaemmhd"
 ---
 
 ## 简介

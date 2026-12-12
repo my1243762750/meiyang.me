@@ -1,30 +1,36 @@
 import { getTranslations, getLocale } from "next-intl/server"
 import Card from "@/components/Card"
+import PageHeading from "@/components/PageHeading"
 import { getAllProjects } from "@/lib/mdx"
 
 export default async function ProjectsPage() {
   const t = await getTranslations("Projects")
   const locale = await getLocale()
   const projects = getAllProjects(locale)
+  const featured = projects.filter(({ meta }) => meta.featured)
+  const other = projects.filter(({ meta }) => !meta.featured)
 
   return (
-    <div className="mx-auto max-w-4xl">
-      <div className="mb-10">
-        <h1 className="text-3xl font-bold text-text-primary">{t("title")}</h1>
-        <p className="mt-2 text-text-secondary">{t("subtitle")}</p>
+    <>
+      <PageHeading title={t("title")} description={t("subtitle")} icon="folder" />
+      <div className="site-wrap site-page-content">
+        {featured.length > 0 && (
+          <section className="site-section" aria-labelledby="featured-projects">
+            <h2 id="featured-projects">{t("featured")}</h2>
+            <div className="portfolio-project-grid">
+              {featured.map(({ slug, meta }) => <Card key={slug} slug={slug} project={meta} showDate />)}
+            </div>
+          </section>
+        )}
+        {other.length > 0 && (
+          <section className="site-section" aria-labelledby="other-projects">
+            <h2 id="other-projects">{t("more")}</h2>
+            <div className="portfolio-project-grid">
+              {other.map(({ slug, meta }) => <Card key={slug} slug={slug} project={meta} showDate />)}
+            </div>
+          </section>
+        )}
       </div>
-      <div className="grid gap-6 sm:grid-cols-2">
-        {projects.map((p) => (
-          <Card
-            key={p.slug}
-            href={`/projects/${p.slug}`}
-            title={p.meta.title}
-            description={p.meta.description}
-            tags={p.meta.tags}
-            date={p.meta.date}
-          />
-        ))}
-      </div>
-    </div>
+    </>
   )
 }

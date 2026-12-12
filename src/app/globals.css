@@ -5,7 +5,7 @@
    Strictly derived from tokens/*.json
 */
 
-@theme inline {
+@theme static {
   /* Color Scales */
   --color-primary-50: #EDE9FE;
   --color-primary-100: #DDD6FE;
@@ -118,7 +118,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  @theme inline {
+  :root {
     --color-bg-page: #0F0F1A;
     --color-bg-surface: #1A1A2E;
     --color-bg-elevated: #2A2B38;
@@ -143,10 +143,27 @@
 
 @layer base {
   body {
-    background-color: var(--color-bg-page);
+    background-color: var(--color-bg-surface);
     color: var(--color-text-primary);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .line-clamp-2,
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-2 {
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    -webkit-line-clamp: 3;
   }
 }

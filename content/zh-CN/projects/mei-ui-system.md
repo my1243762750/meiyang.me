@@ -3,7 +3,8 @@ title: "mei-ui-system"
 description: "一个跨平台的设计协议和基于 Token 的 UI 规范，确保视觉一致性。"
 date: "2024-03-20"
 tags: ["Design System", "Tokens", "UI/UX", "Architecture"]
-featured: true
+featured: false
+source: "https://github.com/my1243762750/mei-ui-system"
 ---
 
 # mei-ui-system

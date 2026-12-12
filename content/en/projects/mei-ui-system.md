@@ -3,7 +3,8 @@ title: "mei-ui-system"
 description: "A cross-platform design protocol and token-based UI specification for visual consistency."
 date: "2024-03-20"
 tags: ["Design System", "Tokens", "UI/UX", "Architecture"]
-featured: true
+featured: false
+source: "https://github.com/my1243762750/mei-ui-system"
 ---
 
 # mei-ui-system

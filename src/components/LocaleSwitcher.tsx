@@ -1,43 +1,24 @@
 "use client"
 
-import { useLocale } from "next-intl"
-import { usePathname, useRouter } from "@/i18n/navigation"
-import { useTransition } from "react"
+import { useLocale, useTranslations } from "next-intl"
+import { Link, usePathname } from "@/i18n/navigation"
 
 const locales = [
-  { code: "en", label: "EN" },
-  { code: "zh-CN", label: "中文" },
+  { code: "en", label: "EN", name: "English" },
+  { code: "zh-CN", label: "中文", name: "简体中文" },
 ] as const
 
 export default function LocaleSwitcher() {
   const locale = useLocale()
   const pathname = usePathname()
-  const router = useRouter()
-  const [isPending, startTransition] = useTransition()
-
-  function switchLocale(next: string) {
-    startTransition(() => {
-      router.replace(pathname, { locale: next })
-    })
-  }
+  const t = useTranslations("Header")
 
   return (
-    <div className="flex items-center gap-1 text-sm">
-      {locales.map((loc, i) => (
-        <span key={loc.code}>
-          {i > 0 && <span className="text-text-tertiary mx-0.5">|</span>}
-          <button
-            onClick={() => switchLocale(loc.code)}
-            disabled={isPending}
-            className={`px-1.5 py-0.5 rounded transition-colors ${
-              locale === loc.code
-                ? "text-primary-500 font-medium"
-                : "text-text-tertiary hover:text-text-secondary"
-            }`}
-          >
-            {loc.label}
-          </button>
-        </span>
+    <div className="site-languages" role="group" aria-label={t("language")}>
+      {locales.map(({ code, label, name }) => (
+        <Link key={code} href={pathname} locale={code} replace hrefLang={code} lang={code} aria-label={name} aria-current={locale === code ? "true" : undefined}>
+          {label}
+        </Link>
       ))}
     </div>
   )

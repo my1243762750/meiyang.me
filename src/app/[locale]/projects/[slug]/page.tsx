@@ -1,16 +1,15 @@
 import { getTranslations } from "next-intl/server"
 import { getProject, getAllProjects } from "@/lib/mdx"
+import { routing } from "@/i18n/routing"
 import { notFound } from "next/navigation"
 import { Link } from "@/i18n/navigation"
 import MDXContent from "@/components/MDXContent"
+import ProjectVisual from "@/components/ProjectVisual"
+import SiteIcon from "@/components/SiteIcon"
 
-export async function generateStaticParams() {
-  const locales = ["en", "zh-CN"]
-  return locales.flatMap((locale) =>
-    getAllProjects(locale).map((project) => ({
-      locale,
-      slug: project.slug,
-    })),
+export function generateStaticParams() {
+  return routing.locales.flatMap((locale) =>
+    getAllProjects(locale).map(({ slug }) => ({ locale, slug })),
   )
 }
 
@@ -21,41 +20,56 @@ export default async function ProjectPage({
 }) {
   const { slug, locale } = await params
   const project = getProject(slug, locale)
-  const t = await getTranslations("ProjectDetail")
+  if (!project) notFound()
 
-  if (!project) {
-    notFound()
-  }
+  const t = await getTranslations("ProjectDetail")
+  const { meta, content } = project
 
   return (
-    <article className="mx-auto max-w-3xl">
-      <Link
-        href="/projects"
-        className="inline-flex items-center gap-1 text-sm font-medium text-text-tertiary transition-colors duration-150 hover:text-text-primary"
-      >
-        {t("back")}
-      </Link>
-
-      <header className="mb-12 mt-8">
-        <h1 className="text-3xl font-bold text-text-primary">{project.meta.title}</h1>
-        <p className="mt-4 text-lg text-text-secondary">{project.meta.description}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-4">
-          <div className="flex flex-wrap gap-2">
-            {project.meta.tags?.map((tag: string) => (
-              <span
-                key={tag}
-                className="rounded-sm bg-bg-surface px-2.5 py-0.5 text-xs font-medium text-text-tertiary"
-              >
-                {tag}
-              </span>
-            ))}
+    <article className="project-detail">
+      <header className="site-page-hero">
+        <div className="site-wrap site-detail-head">
+          <Link href="/projects" className="portfolio-link site-back"><SiteIcon name="back" />{t("back")}</Link>
+          <div className="project-detail-layout">
+            <div>
+              <h1>{meta.title}</h1>
+              <p className="site-lede">{meta.description}</p>
+              {(meta.demo || meta.source) && (
+                <div className="portfolio-actions">
+                  {meta.demo && (
+                    <a href={meta.demo} target="_blank" rel="noopener noreferrer" className="portfolio-button portfolio-button-primary">
+                      <SiteIcon name="external" />{t("demo")}
+                    </a>
+                  )}
+                  {meta.source && (
+                    <a href={meta.source} target="_blank" rel="noopener noreferrer" className={`portfolio-button ${meta.demo ? "portfolio-button-secondary" : "portfolio-button-primary"}`}>
+                      <SiteIcon name="code" />{t("source")}
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+            <div className="project-detail-visual">
+              <ProjectVisual slug={slug} image={meta.image} title={meta.title} />
+            </div>
           </div>
-          <span className="text-sm text-text-tertiary">{project.meta.date}</span>
         </div>
       </header>
-
-      <div className="border-t border-border-default pt-8">
-        <MDXContent content={project.content} />
+      <div className="site-wrap project-reading">
+        <div className="site-reading-panel">
+          <MDXContent content={content} />
+        </div>
+        <aside className="project-facts">
+          <time dateTime={meta.date}><SiteIcon name="calendar" />{meta.date}</time>
+          {!!meta.tags?.length && (
+            <>
+              <h2>{t("techStack")}</h2>
+              <ul className="portfolio-tags">
+                {meta.tags.map((tag) => <li key={tag}>{tag}</li>)}
+              </ul>
+            </>
+          )}
+        </aside>
       </div>
     </article>
   )
