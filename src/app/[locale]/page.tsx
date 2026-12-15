@@ -11,7 +11,7 @@ export default async function Home() {
   const locale = await getLocale()
   const projects = getAllProjects(locale).filter(({ meta }) => meta.featured)
   const exam = projects.find(({ slug }) => slug === "acp-exam-prep")?.meta
-  const photo = projects.find(({ slug }) => slug === "mei-id-photo-tool")?.meta
+  const tools = projects.find(({ slug }) => slug === "mei-tools")?.meta
 
   return (
     <div className="portfolio-home">
@@ -48,13 +48,10 @@ export default async function Home() {
                 <Image src={publicAsset(exam.image)} alt="" width={3024} height={1670} sizes="(max-width: 47rem) 80vw, 460px" preload />
               </div>
             )}
-            {photo?.image && (
-              <div className="portfolio-window portfolio-window-photo">
-                <div className="portfolio-photo-label"><Icon name="photo" /> ClipImg AI</div>
-                <div className="portfolio-portrait">
-                  <Image src={publicAsset(photo.image)} alt="" fill sizes="150px" loading="eager" />
-                </div>
-                <div className="portfolio-swatches"><i /><i /><i /></div>
+            {tools?.image && (
+              <div className="portfolio-window portfolio-window-secondary">
+                <div className="portfolio-preview-label"><Icon name="grid" />{tools.title}</div>
+                <Image src={publicAsset(tools.image)} alt="" width={1512} height={835} sizes="(max-width: 47rem) 40vw, 260px" loading="eager" />
               </div>
             )}
             <div className="portfolio-code"><Icon name="code" /></div>

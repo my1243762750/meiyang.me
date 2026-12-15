@@ -8,7 +8,7 @@ const projectIcons: Partial<Record<string, SiteIconName>> = {
   "mei-admin": "grid",
   "mei-ai-assistant": "spark",
   "mei-clear": "video",
-  "mei-id-photo-tool": "photo",
+  "mei-tools": "grid",
   "mei-ui-system": "layers",
   "react-chat": "chat",
 }

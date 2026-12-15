@@ -12,9 +12,9 @@
     "copyright": "© {year} Meiyang. Built with Next.js."
   },
   "Home": {
-    "badge": "Frontend Developer",
+    "badge": "Full-Stack Developer",
     "greeting": "Hi, I’m",
-    "description": "I build web apps you can try, from AI photo tools to real-time chat. Here are my projects and notes from building them.",
+    "description": "I build and deploy full-stack web apps, from online tools to real-time chat. Here are my projects and development notes.",
     "viewProjects": "View Projects",
     "readBlog": "Read Blog",
     "featuredProjects": "Featured Projects",
@@ -22,7 +22,7 @@
   },
   "About": {
     "title": "About Me",
-    "p1": "I'm a frontend developer with experience building web applications across multiple domains — from AI tools and real-time chat apps to browser extensions and mapping services.",
+    "p1": "I’m a full-stack developer with experience building AI tools, real-time chat apps, browser extensions, and mapping services.",
     "p2Start": "I believe that great engineering starts with strong foundations. That's why I developed",
     "p2Link": "mei-ui-system",
     "p2End": "— a cross-platform design protocol that ensures visual consistency and engineering rigor across all my projects.",
@@ -49,7 +49,7 @@
   },
   "Projects": {
     "title": "Projects",
-    "subtitle": "Explore the apps I’ve built, from AI photo tools to real-time chat. See how they work and try the available demos.",
+    "subtitle": "Explore the apps I’ve built, from online tools to real-time chat. See how they work and try the available demos.",
     "featured": "Featured projects",
     "more": "More projects"
   },

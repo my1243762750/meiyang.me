@@ -180,7 +180,7 @@
   rotate: -7deg;
 }
 
-.portfolio-window-main > img {
+.portfolio-window > img {
   display: block;
   width: 100%;
   height: auto;
@@ -200,8 +200,7 @@
 
 .portfolio-window-bar > svg { justify-self: end; }
 
-.portfolio-window-dots,
-.portfolio-swatches {
+.portfolio-window-dots {
   display: flex;
   align-items: center;
   gap: var(--spacing-inset-xs);
@@ -216,16 +215,16 @@
 
 .portfolio-window-dots i:first-child { background: var(--color-primary-400); }
 
-.portfolio-window-photo {
+.portfolio-window-secondary {
   right: 2%;
   bottom: 4%;
-  width: 27%;
+  width: 42%;
   padding: clamp(.35rem, .9vw, .65rem);
   border-radius: var(--radius-xl);
   rotate: 9deg;
 }
 
-.portfolio-photo-label {
+.portfolio-preview-label {
   display: flex;
   align-items: center;
   gap: .32rem;
@@ -236,38 +235,12 @@
   white-space: nowrap;
 }
 
-.portfolio-photo-label svg { color: var(--site-accent); }
+.portfolio-preview-label svg { color: var(--site-accent); }
 
-.portfolio-portrait {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 1.13;
-  border-radius: var(--radius-md);
-  background: var(--color-purple-axis-100);
-}
-
-.portfolio-portrait img {
-  object-fit: cover;
-  object-position: 86% 48%;
-  scale: 1.58;
-  transform-origin: 70% 35%;
-}
-
-.portfolio-swatches {
-  justify-content: center;
-  margin-top: var(--spacing-inset-sm);
-}
-
-.portfolio-swatches i {
-  width: clamp(.45rem, 1vw, .85rem);
-  aspect-ratio: 1;
+.portfolio-window-secondary > img {
   border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-full);
-  background: var(--color-blue-axis-400);
+  border-radius: var(--radius-md);
 }
-
-.portfolio-swatches i:first-child { background: var(--color-neutral-50); }
-.portfolio-swatches i:last-child { background: var(--color-purple-axis-300); }
 
 .portfolio-code {
   position: absolute;
@@ -298,7 +271,7 @@
 
 @media (hover: hover) {
   .portfolio-showcase:hover .portfolio-window-main { translate: 0 -.4rem; rotate: -5deg; }
-  .portfolio-showcase:hover .portfolio-window-photo { translate: 0 -.35rem; rotate: 6deg; }
+  .portfolio-showcase:hover .portfolio-window-secondary { translate: 0 -.35rem; rotate: 6deg; }
 }
 
 .portfolio-projects { padding-top: clamp(1.35rem, 4vw, 3.5rem); }
@@ -375,7 +348,7 @@
   --preview-icon: var(--site-accent);
 }
 
-.portfolio-project-visual[data-project="mei-id-photo-tool"] {
+.portfolio-project-visual[data-project="mei-tools"] {
   --preview-base: color-mix(in srgb, var(--color-purple-axis-200) 58%, var(--color-bg-surface));
   --preview-end: color-mix(in srgb, var(--color-purple-axis-400) 39%, var(--color-bg-surface));
 }
@@ -568,6 +541,6 @@
   }
 
   .portfolio-showcase:hover .portfolio-window-main { rotate: -7deg; translate: none; }
-  .portfolio-showcase:hover .portfolio-window-photo { rotate: 9deg; translate: none; }
+  .portfolio-showcase:hover .portfolio-window-secondary { rotate: 9deg; translate: none; }
   .portfolio-project-link:hover :is(img, .portfolio-project-arrow) { scale: 1; translate: none; }
 }
