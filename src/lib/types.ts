@@ -6,6 +6,7 @@ export interface ProjectMeta {
   date: string
   image?: string
   demo?: string
+  store?: { name: string; url: string }
   source?: string
   featured?: boolean
 }

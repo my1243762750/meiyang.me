@@ -63,6 +63,8 @@
     "readingTime": "{minutes} min read"
   },
   "ProjectDetail": {
+    "extensions": "Browser extensions",
+    "store": "View in the {name} store",
     "back": "Back to projects",
     "techStack": "Tech stack",
     "demo": "Live demo",

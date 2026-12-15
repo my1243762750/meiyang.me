@@ -1,18 +1,18 @@
 ---
-title: "Universal Video Downloader - Edge Browser Extension"
-description: "A short video download tool published on the Edge Add-ons store, supporting one-click video downloads from Douyin, Kuaishou, and other platforms. Uses Manifest V3, intercepts video resources via WebRequest with real-time progress display."
-tags: [JavaScript, Browser Extension, Edge, Chrome, Manifest V3]
+title: "Video Downloader for Douyin & Kuaishou"
+description: "Save short videos from Douyin and Kuaishou in Edge and track download progress on the page."
+tags: [JavaScript, Browser Extension, Edge, Manifest V3]
 date: "2026-06-08"
 featured: false
 slug: "browser-extensions"
-demo: "https://microsoftedge.microsoft.com/addons/detail/video-downloader-for-douy/fmdifihaibaocjjhejinfkiihfaemmhd"
+store:
+  name: "Edge"
+  url: "https://microsoftedge.microsoft.com/addons/detail/video-downloader-for-douy/fmdifihaibaocjjhejinfkiihfaemmhd"
 ---
 
 ## Overview
 
-A browser extension published on the Microsoft Edge Add-ons store, supporting **one-click video downloads** on short video platforms like Douyin and Kuaishou. Install and use — no configuration needed.
-
-**Edge Store URL**: https://microsoftedge.microsoft.com/addons/detail/video-downloader-for-douy/fmdifihaibaocjjhejinfkiihfaemmhd
+Published by **meiyang886** on Microsoft Edge Add-ons.
 
 ## Technical Implementation
 

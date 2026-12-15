@@ -4,14 +4,16 @@ import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import { getAllProjects } from "@/lib/mdx"
 import Card from "@/components/Card"
+import ExtensionSection from "@/components/ExtensionSection"
 import Icon from "@/components/SiteIcon"
 
 export default async function Home() {
   const t = await getTranslations("Home")
   const locale = await getLocale()
-  const projects = getAllProjects(locale).filter(({ meta }) => meta.featured)
-  const exam = projects.find(({ slug }) => slug === "acp-exam-prep")?.meta
-  const tools = projects.find(({ slug }) => slug === "mei-tools")?.meta
+  const projects = getAllProjects(locale)
+  const featured = projects.filter(({ meta }) => meta.featured && !meta.store)
+  const exam = featured.find(({ slug }) => slug === "acp-exam-prep")?.meta
+  const tools = featured.find(({ slug }) => slug === "mei-tools")?.meta
 
   return (
     <div className="portfolio-home">
@@ -59,7 +61,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {projects.length > 0 && (
+      {featured.length > 0 && (
         <section className="site-wrap portfolio-projects" aria-labelledby="portfolio-featured">
           <div className="portfolio-section-heading">
             <h2 id="portfolio-featured">{t("featuredProjects")}</h2>
@@ -68,10 +70,11 @@ export default async function Home() {
             </Link>
           </div>
           <div className="portfolio-project-grid">
-            {projects.map(({ slug, meta }) => <Card key={slug} slug={slug} project={meta} />)}
+            {featured.map(({ slug, meta }) => <Card key={slug} slug={slug} project={meta} />)}
           </div>
         </section>
       )}
+      <ExtensionSection projects={projects} className="site-wrap portfolio-projects" />
     </div>
   )
 }

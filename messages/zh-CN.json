@@ -63,6 +63,8 @@
     "readingTime": "{minutes} 分钟阅读"
   },
   "ProjectDetail": {
+    "extensions": "浏览器扩展",
+    "store": "在 {name} 商店查看",
     "back": "返回项目",
     "techStack": "技术栈",
     "demo": "在线体验",

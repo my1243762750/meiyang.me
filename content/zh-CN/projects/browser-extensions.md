@@ -1,18 +1,18 @@
 ---
-title: "Universal Video Downloader - Edge 浏览器插件"
-description: "已上架 Edge 插件市场的短视频下载工具，支持抖音、快手等平台一键下载视频。使用 Manifest V3，通过 WebRequest 拦截视频资源，实时进度显示。"
-tags: [JavaScript, Browser Extension, Edge, Chrome, Manifest V3]
+title: "抖音和快手视频下载器"
+description: "在 Edge 中保存抖音和快手网页上的短视频，并在页面中查看下载进度。"
+tags: [JavaScript, Browser Extension, Edge, Manifest V3]
 date: "2026-06-08"
 featured: false
 slug: "browser-extensions"
-demo: "https://microsoftedge.microsoft.com/addons/detail/video-downloader-for-douy/fmdifihaibaocjjhejinfkiihfaemmhd"
+store:
+  name: "Edge"
+  url: "https://microsoftedge.microsoft.com/addons/detail/video-downloader-for-douy/fmdifihaibaocjjhejinfkiihfaemmhd?hl=zh-CN"
 ---
 
 ## 简介
 
-一款已上架 Microsoft Edge 插件市场的浏览器扩展，支持在抖音、快手等短视频平台**一键下载视频**。安装即用，无需配置。
-
-**Edge 商店地址**：https://microsoftedge.microsoft.com/addons/detail/video-downloader-for-douy/fmdifihaibaocjjhejinfkiihfaemmhd
+这款扩展以 **Video Downloader for Douyin & Kuaishou** 的名称发布在 Microsoft Edge 加载项商店，发布者为 **meiyang886**。
 
 ## 技术实现
 

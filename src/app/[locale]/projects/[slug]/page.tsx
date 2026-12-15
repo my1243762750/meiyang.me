@@ -24,6 +24,7 @@ export default async function ProjectPage({
 
   const t = await getTranslations("ProjectDetail")
   const { meta, content } = project
+  const primaryUrl = meta.store?.url ?? meta.demo
 
   return (
     <article className="project-detail">
@@ -34,15 +35,15 @@ export default async function ProjectPage({
             <div>
               <h1>{meta.title}</h1>
               <p className="site-lede">{meta.description}</p>
-              {(meta.demo || meta.source) && (
+              {(primaryUrl || meta.source) && (
                 <div className="portfolio-actions">
-                  {meta.demo && (
-                    <a href={meta.demo} target="_blank" rel="noopener noreferrer" className="portfolio-button portfolio-button-primary">
-                      <SiteIcon name="external" />{t("demo")}
+                  {primaryUrl && (
+                    <a href={primaryUrl} target="_blank" rel="noopener noreferrer" className="portfolio-button portfolio-button-primary">
+                      <SiteIcon name="external" />{meta.store ? t("store", { name: meta.store.name }) : t("demo")}
                     </a>
                   )}
                   {meta.source && (
-                    <a href={meta.source} target="_blank" rel="noopener noreferrer" className={`portfolio-button ${meta.demo ? "portfolio-button-secondary" : "portfolio-button-primary"}`}>
+                    <a href={meta.source} target="_blank" rel="noopener noreferrer" className={`portfolio-button ${primaryUrl ? "portfolio-button-secondary" : "portfolio-button-primary"}`}>
                       <SiteIcon name="code" />{t("source")}
                     </a>
                   )}

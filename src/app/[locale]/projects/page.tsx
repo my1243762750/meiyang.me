@@ -1,5 +1,6 @@
 import { getTranslations, getLocale } from "next-intl/server"
 import Card from "@/components/Card"
+import ExtensionSection from "@/components/ExtensionSection"
 import PageHeading from "@/components/PageHeading"
 import { getAllProjects } from "@/lib/mdx"
 
@@ -7,8 +8,8 @@ export default async function ProjectsPage() {
   const t = await getTranslations("Projects")
   const locale = await getLocale()
   const projects = getAllProjects(locale)
-  const featured = projects.filter(({ meta }) => meta.featured)
-  const other = projects.filter(({ meta }) => !meta.featured)
+  const featured = projects.filter(({ meta }) => meta.featured && !meta.store)
+  const other = projects.filter(({ meta }) => !meta.featured && !meta.store)
 
   return (
     <>
@@ -22,6 +23,7 @@ export default async function ProjectsPage() {
             </div>
           </section>
         )}
+        <ExtensionSection projects={projects} />
         {other.length > 0 && (
           <section className="site-section" aria-labelledby="other-projects">
             <h2 id="other-projects">{t("more")}</h2>

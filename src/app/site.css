@@ -249,6 +249,44 @@
   letter-spacing: -.045em;
 }
 
+.extension-list {
+  display: grid;
+  gap: var(--spacing-stack-sm);
+}
+
+.extension-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-stack-lg);
+  padding: var(--spacing-inset-lg);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-page);
+}
+
+.extension-icon {
+  display: grid;
+  width: 3rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-primary-500) 12%, transparent);
+  color: var(--site-link);
+  font-size: var(--text-2xl);
+}
+
+.extension-info h3 { font-size: var(--text-lg); font-weight: 700; }
+.extension-info h3 a:hover { text-decoration: underline; }
+.extension-info p { margin-top: var(--spacing-stack-xs); color: var(--color-text-secondary); }
+.extension-store { justify-self: start; }
+
+@media (max-width: 44rem) {
+  .extension-row { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--spacing-stack-md); row-gap: var(--spacing-stack-xs); }
+  .extension-icon { align-self: start; }
+  .extension-store { grid-column: 2; }
+}
+
 .project-card-meta {
   display: flex;
   flex-direction: column;
